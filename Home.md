@@ -12,7 +12,7 @@
 
 #### land_units_tables 兵种基础属性修改文件
 * morale领导力
-* chargebonus冲锋加成
+* charge_bonus冲锋加成
 * shield盾牌（不会影响模型，仅仅影响对远程防御力数值以及被命中几率，可以在unit_shield_types_tables里面修改，在unit_shield_types_tables里面shield_defence_value是盾牌对防御的加成，shield_armour_value是盾牌对护甲的加成，第三项unknown3是对远程小型投射物的防御几率）
 * Armour护甲，是兵种的护甲种类，只会影响数值，并不会影响到兵种模型，所有护甲可以在db/unit_armour_types_tables里面找到
 * Primary_melee_weapon主要近战武器（不会影响模型，仅仅影响攻击数值，所有近战武器都在melee_weapons_tables里面）
