@@ -2,16 +2,19 @@
 
 #### main_units_tables 
 
+* unit：兵种名
 * additional_building_requirement 招募所需建筑及等级
-* caste：兵种种类
+* caste：兵种种类（hero）、
 * creat_time：招募所需回合数
 * nun_men：单位总人数
 * campaign_cap：战役最多招募量，写多少就只能招募多少
 * recruitment_cost：战役招募价格
 * upkeep_cost：战役单位维护费用
 * can_siege：选择true则该单位有破城者属性。
+* unique_index：关键字，需要避免重复。
+* mount：坐骑，对于一般的部队此处不需要赋值，对领主和英雄可能需要。
 
-#### key
+#### unit
 
 * wh2_main_skv_veh_doomwheel 毁灭巨轮
 
