@@ -1,4 +1,6 @@
-## main_units_tables 兵种规模修改
+## 命中招募
+
+main_units_tables 
 
 * additional_building_requirement 招募所需建筑及等级
 * caste 兵种种类
@@ -8,12 +10,13 @@
 * recruitment_cost战役招募价格
 * upkeep_cost战役单位维护费用
 
-## land_units_tables 兵种基础属性修改文件
+## 兵种属性
+
+land_units_tables 
 
 * morale领导力
 * charge_bonus冲锋加成
 * shield盾牌（不会影响模型，仅仅影响对远程防御力数值以及被命中几率，可以在unit_shield_types_tables里面修改，在unit_shield_types_tables里面shield_defence_value是盾牌对防御的加成，shield_armour_value是盾牌对护甲的加成，第三项unknown3是对远程小型投射物的防御几率）
-
 * armour护甲，是兵种的护甲种类，只会影响数值，并不会影响到兵种模型，所有护甲可以在db/unit_armour_types_tables里面找到
 * primary_melee_weapon 主要近战武器（不会影响模型，仅仅影响攻击数值，所有近战武器都在melee_weapons_tables里面）
 * primary_missile_weapon 主要远程武器，武器在projectiles_tables 表里面。
@@ -24,7 +27,13 @@
 * damage_mod_all  特殊保护
 * ground_stat_effect_group 是否攻城者  填写large的话会有攻城特性
 
-## melee_weapons_tables(近战武器修改文件)    
+> wh_main_emp_veh_steam_tank_driver 帝国坦克
+>
+> wh_main_emp_inf_handgunners 帝国瑞克禁卫骑兵
+
+## 近战武器
+
+melee_weapons_tables
 
 * bonus_v_cavalry 对骑兵单位伤害加成
 * bonus_v_large 对大型单位伤害加成
@@ -34,7 +43,9 @@
 
 > wh_main_emp_lance_reiksguard 瑞克禁卫长矛武器
 
-## projectiles_tables(远程武器修改文件)
+## 远程武器 
+
+projectiles_tables
 
 * effective_range射程
 * burst_size  每轮弹丸数量
@@ -53,14 +64,6 @@
 
 > wh_emp_rifle_bullet   帝国火枪  
 > wh_main_emp_rifle_repeater 帝国骑兵步枪
-
-##### 修改精度
-* marksman_bonus调高 直接一百
-* caliberation_range调到射程一样
-* area 调低
-* velocity 弹速
-* calibration distance和area越低越好
-* marksmanship bonus改高精度也好
 
 #### 一些重点单位
 
