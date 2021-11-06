@@ -44,15 +44,20 @@
 该数据库记录每个单位的主要战斗数据。
 
 * morale：领导力
-* charge_bonus：冲锋加成
-* melee_attack：近战攻击
-* melee_defence：近战防御
+* charge_bonus：冲锋加成（游戏里面，骑兵最高90，最好不好超过这个值，不然影响游戏体验）
+* melee_attack：近战攻击（一般50就足够了）
+* melee_defence：近战防御（进展躲闪概率，一般50就足够了）
 * shield：盾牌
   * （不会影响模型，仅仅影响对远程防御力数值以及被命中几率，可以在unit_shield_types_tables里面修改，在unit_shield_types_tables里面shield_defence_value是盾牌对防御的加成，shield_armour_value是盾牌对护甲的加成，第三项unknown3是对远程小型投射物的防御几率）
-  * wh_missile_block_60_wood 60%木盾
+  * wh_missile_block_60_wood：60%木盾
 * mount：坐骑类型。
 * armour护甲，是兵种的护甲种类，只会影响数值，并不会影响到兵种模型，所有护甲可以在db/unit_armour_types_tables里面找到
+  * wh2_main_plate_120：120防御的板甲，瑞克禁卫用的就是这个，如果想加强人类兵种防御，最好穿这件。（120、125）
+  * wh2_main_heavy_metal_160：160重型金属护甲，一般坦克会用。
+
 * primary_melee_weapon 主要近战武器（不会影响模型，仅仅影响攻击数值，所有近战武器都在melee_weapons_tables里面）
+  * wh_main_brt_lance：巴托尼亚长矛
+
 * accuracy：精度，这个值应该是越高越好。
 * primary_missile_weapon 主要远程武器，武器在projectiles_tables 表里面。
 * attribute_group：单位特性（如不溃、抵冲、心免等）。
@@ -69,9 +74,10 @@
 
 #### key
 
-* wh_main_emp_veh_steam_tank_driver 帝国坦克
-* wh_main_emp_inf_handgunners 帝国瑞克禁卫骑兵
-* wh2_main_skv_veh_doomwheel 毁灭巨轮
+* wh_main_emp_veh_steam_tank_driver：帝国坦克
+* wh_main_emp_inf_handgunners：帝国瑞克禁卫骑兵
+* wh2_main_skv_veh_doomwheel：毁灭巨轮
+* wh_main_brt_cav_knights_of_the_realm：王国骑士
 
 ## 近战武器
 
