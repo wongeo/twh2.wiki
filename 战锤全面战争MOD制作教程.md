@@ -6,11 +6,12 @@ main_units_tables
 
 >  战役数据
 
-* unit：兵种名
+* Unit：兵种名
+* Land Unit：关联land_units_tables表的key
 * additional_building_requirement 招募所需建筑及等级
 * caste：兵种种类（hero）、
-* creat_time：招募所需回合数
-* nun_men：单位总人数
+* Crate Time：招募所需回合数
+* Num Men：总人数
 * campaign_cap：战役最多招募量，写多少就只能招募多少
 * recruitment_cost：战役招募价格
 * upkeep_cost：战役单位维护费用
@@ -24,14 +25,16 @@ land_units_tables
 
 单位数据。
 
+* Category：类型
+* Class：
 * morale：领导力
+* Bonus Hit Points：血条，每个小兵的血量。
 * charge_bonus：冲锋加成（游戏里面，骑兵最高90，最好不好超过这个值，不然影响游戏体验）
-* melee_attack：近战攻击（一般50就足够了）
-* melee_defence：近战防御（进展躲闪概率，一般50就足够了）
-* shield：盾牌
+* Melee Attack：近战攻击（一般50就足够了）
+* Melee Defence：近战防御（进展躲闪概率，一般50就足够了）
+* Shield：盾牌
   * （不会影响模型，仅仅影响对远程防御力数值以及被命中几率，可以在unit_shield_types_tables里面修改，在unit_shield_types_tables里面shield_defence_value是盾牌对防御的加成，shield_armour_value是盾牌对护甲的加成，第三项unknown3是对远程小型投射物的防御几率）
   * wh_missile_block_60_wood：60%木盾
-* mount：坐骑类型。
 * armour护甲，是兵种的护甲种类，只会影响数值，并不会影响到兵种模型，所有护甲可以在db/unit_armour_types_tables里面找到
   * wh2_main_plate_120：120防御的板甲，瑞克禁卫用的就是这个，如果想加强人类兵种防御，最好穿这件。（120、125）
   * wh2_main_heavy_metal_160：160重型金属护甲，一般坦克会用。
@@ -50,17 +53,25 @@ land_units_tables
 * damage_mod_missiels  远程抗性
 * damage_mod_all  特殊保护
 * ground_stat_effect_group 是否攻城者  填写large的话会有攻城特性
+* Mount：坐骑、拉车生物。
+* Num Mount：坐骑数量、拉车生物数量。
 * Main Entity：读取battle_entities_table里面定义好的属性，如果骑乘状态，则本属性失效，使用坐骑的Entity指向的属性。
+* Num Engines：火炮数量
+* Engine：战争机器或战车，用法同坐骑
+* Main Animation：动作。如果是战车的动画，如果人没有对应的战车动作，那么人物会站在战场上不动，只能靠战车自己的动作来做攻击动作。这里需要设置战车动作。
+* Articulated Record：战车统一管理表单。
+  * 在战车状态下，会有三个Entity，单位自身一个，拉车生物一个（ 坐骑），战争机器一个，那么速度到底取的谁呢？那么用这个表格进行统一管理。面板数据显示的是坐骑的。
+
 
 ## 近战武器
 
 melee_weapons_tables
 
-* bonus_v_cavalry 对骑兵单位伤害加成
+* Bonus V Cavalry 对骑兵单位伤害加成
 * bonus_v_large 对大型单位伤害加成
 * bonus_v_infantry 对步兵单位伤害加成
-* damage 普通伤害
-* ap_damage穿甲伤害
+* Damage 普通伤害
+* Ap Damage穿甲伤害
 
 ## 远程武器 
 
@@ -84,13 +95,6 @@ melee_weapons_tables
 * Projectile Penetration：穿透效果（步枪改高了一枪倒一排）	
 * Projectile Display：投射物模型
 
-key
-
-* wh_emp_rifle_bullet   帝国火枪  
-* wh_main_emp_rifle_repeater 帝国骑兵步枪
-* wh2_dlc12_skv_ratling_gun_bullet 鼠人加特林机枪
-* wh2_dlc14_skv_poison_wind_mortar_globe 毒风迫击炮
-
 ## 单位模型
 
 unit_variants_tables：兵模兵牌
@@ -101,7 +105,7 @@ unit_variants_tables：兵模兵牌
 
 variants_tables：修改兵模尺寸
 
-## 坐骑
+## 坐骑或拉车生物
 
 mounts_tables：坐骑配置总表
 
@@ -111,7 +115,7 @@ mounts_tables：坐骑配置总表
 >
 > 3）配置坐骑后，单位的移速及碰撞数据由坐骑方面配置生效，原基础单位的配置不再实际生效
 
-* Animation：坐骑动画，模组必须有骑乘动作才可以。
+* Animation：坐骑动画，模组必须有骑乘动作才可以。如果是拉车生物，则有自己一个正常的动作就可以了。
 * Entity：读取battle_entities_table
 * Audio Armour Type：护甲声音
 * Variant：兵模
@@ -126,11 +130,36 @@ battle_entities_table
 该数据库记录单位模组的物理参数，如速度、类型
 
 * key：模组名，在其他数据库中以key属性调用。
+
 * type：类型，常见的类型包括man（人类）、horse（骑兵）、giant（巨人）、artillery（炮兵）、chariot（战车），值得注意的是虽然战车模型的类型理论上应该是chariot，但实际使用的一般是giant。
+
 * 速度
+
+  * > 战争机器配置的移动速度最好和人物的速度是一样的，不然会出现模型速度不一样分离的情况，骑兵不用担心这个情况
+
   * walk_speed：步行速度。
+
   * run_speed：跑步速度，也就是单位面板上显示的速度，实际显示数值是该参数乘以10。
+
   * charge_speed：冲锋速度，一般比奔跑速度快不少，因此如果双方速度差距不大，一方打出冲锋后另一方即使试图拉走可能也拉不开。
+
 * fire_arc_close：射击角度，单位为度，一般为60，对全向射击单位该参数为360。
 
-## 
+## 战争机器
+
+battlefield_engines_tabales
+
+用法同坐骑mounts_tables用法
+
+## 战车移动碰撞统一管理
+
+更新中
+
+
+
+## 被动状态组
+
+unit_attributes_groups_tables
+
+unit_attributes_to_groups_junctions_tables
+
