@@ -1,10 +1,8 @@
 战锤2是一个严格按照模组驱动的游戏，如果设置的数字模组不支持，则不会生效。
 
-## 招募数据
+## 战役数据
 
 main_units_tables 
-
->  战役数据
 
 * Unit：兵种名
 * Land Unit：关联land_units_tables表的key
@@ -19,11 +17,9 @@ main_units_tables
 * unique_index：关键字，需要避免重复。
 * mount：坐骑，对于一般的部队此处不需要赋值，对领主和英雄可能需要。
 
-## 兵种属性
+## 单位数据
 
-land_units_tables 
-
-单位数据。
+land_units_tables
 
 * Category：类型
 * Class：
@@ -156,10 +152,8 @@ battlefield_engines_tabales
 更新中
 
 
-
 ## 被动状态组
 
 unit_attributes_groups_tables
 
 unit_attributes_to_groups_junctions_tables
-
