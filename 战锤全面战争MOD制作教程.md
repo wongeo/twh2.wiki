@@ -1,13 +1,19 @@
 战锤2是一个严格按照模组驱动的游戏，如果设置的数字模组不支持，则不会生效。
 
-## 战役数据
-
-main_units_tables 
+## main_units_tables 战役数据
 
 * Unit：兵种名
 * Land Unit：关联land_units_tables表的key
 * additional_building_requirement 招募所需建筑及等级
 * caste：兵种种类（hero）、
+  * hero:英雄
+  * lord：领主
+  * melee_cavalry：近战骑兵
+  * melee_infantry：近战步兵
+  * missile_cavalry：远程骑兵
+  * missile_infantry：远程步兵
+  * monster：巨兽
+  * warmachine：战争机器
 * Crate Time：招募所需回合数
 * Num Men：总人数
 * campaign_cap：战役最多招募量，写多少就只能招募多少
@@ -17,10 +23,11 @@ main_units_tables
 * unique_index：关键字，需要避免重复。
 * mount：坐骑，对于一般的部队此处不需要赋值，对领主和英雄可能需要。
 
-## 单位数据
+## land_units_tables 单位数据
 
-land_units_tables
-
+* key
+  * wh_main_emp_cav_reiksguard 瑞克禁卫
+  * wh_main_emp_inf_handgunners 火枪手
 * Category：类型
 * Class：
 * morale：领导力
@@ -59,9 +66,7 @@ land_units_tables
   * 在战车状态下，会有三个Entity，单位自身一个，拉车生物一个（ 坐骑），战争机器一个，那么速度到底取的谁呢？那么用这个表格进行统一管理。面板数据显示的是坐骑的。
 
 
-## 近战武器
-
-melee_weapons_tables
+## melee_weapons_tables 近战武器
 
 * Bonus V Cavalry 对骑兵单位伤害加成
 * bonus_v_large 对大型单位伤害加成
@@ -69,11 +74,11 @@ melee_weapons_tables
 * Damage 普通伤害
 * Ap Damage穿甲伤害
 
-## 远程武器 
+## missile_weapons_tables 远程武器
 
-远程武器：missile_weapons_tables
+## projectiles_tables 投射物
 
-投射物：projectiles_tables，主要武器属性在这里设置
+主要武器属性在这里设置
 
 * Shots Per Volley：多管射击弹丸量，鼠特林原版是18
 * Damage：伤害
@@ -91,15 +96,15 @@ melee_weapons_tables
 * Projectile Penetration：穿透效果（步枪改高了一枪倒一排）	
 * Projectile Display：投射物模型
 
-## 单位模型
-
-unit_variants_tables：兵模兵牌
+## unit_variants_tables：兵模兵牌
 
 * Faction：不填写
 * Variant：兵模
+  * wh_brt_knights_of_the_realm 王国骑士模型
 * Unit Card：兵牌
+  * wh_main_brt_knights_realm 王国骑士兵牌
 
-variants_tables：修改兵模尺寸
+variants_tables：修改兵模尺寸，最好不要修改
 
 ## 坐骑或拉车生物
 
@@ -157,3 +162,12 @@ battlefield_engines_tabales
 unit_attributes_groups_tables
 
 unit_attributes_to_groups_junctions_tables
+
+## 单位组
+unit_sets_tables
+
+unit_set_unit_attribute_junctions_tables：将被动关联到单位组
+
+
+## 前端效果说明
+frontend_faction_effect_junctions_tables
